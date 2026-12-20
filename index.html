@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>出題空間學生版｜第十一課 與達駭黑熊走入山林</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2ec; --surface:#fbfcfa; --surface2:#e6ede4; --ink:#1d2b24; --muted:#5c6d62;
+    --pine:#2e5a4c; --pine-deep:#17382d; --vermilion:#b93a2b; --gold:#b98a2f;
+    --line:#cfdccf; --good:#1e7a46; --good-bg:#e2f2e6; --bad:#b3261e; --bad-bg:#fbe7e4;
+    --shadow:0 10px 30px rgba(23,56,45,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1713; --surface:#16221c; --surface2:#1d2d24; --ink:#e8f0e9; --muted:#a7b8ab;
+      --pine:#7fbfa6; --pine-deep:#0b241b; --vermilion:#e07a63; --gold:#d9b36a;
+      --line:#2c4034; --good:#7fd6a4; --good-bg:#173626; --bad:#f2a49c; --bad-bg:#3d201d;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,textarea{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  [hidden]{display:none !important}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; border-radius:0 0 28px 28px;
+    background:linear-gradient(160deg,var(--pine-deep),#24503f 70%);
+    color:#f2f6f0; padding:44px 20px 0;
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:2}
+  .lesson-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;letter-spacing:.14em;
+    border:1px solid rgba(242,246,240,.45);border-radius:999px;padding:4px 14px;
+  }
+  .hero h1{
+    font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.06em;
+    font-size:clamp(2.4rem,7vw,4rem);margin:16px 0 6px;line-height:1.2;
+  }
+  .hero h1.long{font-size:clamp(1.9rem,6vw,3.3rem)}
+  .hero .sub{margin:0 0 8px;font-size:clamp(1rem,2.6vw,1.15rem);color:#cfe0d2;max-width:680px}
+  .hero-poets{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 34px}
+  .hero-poets span{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+    border-radius:12px;padding:8px 14px;font-family:"Noto Serif TC",serif;font-weight:700;
+  }
+  .hero-poets b{color:#f0c987;font-weight:900}
+  .mountains{display:block;width:100%;height:110px;margin-top:6px}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:14px 0 10px;margin-top:6px;
+  }
+  .lesson-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .lesson-switch button{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
+    border-radius:14px;padding:10px 14px;font-weight:700;text-align:left;line-height:1.45;
+  }
+  .lesson-switch button small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.12em;opacity:.85}
+  .lesson-switch button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){.lesson-switch button[aria-pressed="true"]{color:#0b241b}}
+  .toolbar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .score{font-weight:700;color:var(--pine)}
+  .score b{font-size:1.15rem}
+  .reset-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:8px 18px;font-weight:700;
+  }
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .nav a{
+    color:var(--pine);text-decoration:none;font-weight:700;font-size:.95rem;
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:8px 16px;display:inline-flex;align-items:center;min-height:40px;
+  }
+  .answer-note{margin:10px 2px 0;color:var(--muted);font-size:.92rem}
+  @media (max-width:640px){
+    .toolbar{padding:10px 0 8px}
+    .lesson-switch{gap:6px;margin-bottom:8px}
+    .lesson-switch button{padding:7px 10px;font-size:.95rem;line-height:1.35}
+    .lesson-switch button small{font-size:.72rem}
+    .toolbar-row{gap:8px}
+    .reset-btn{padding:6px 14px}
+    .nav{margin-top:8px;gap:6px}
+    .nav a{padding:5px 12px;min-height:36px;font-size:.9rem}
+    .answer-note{margin-top:6px;font-size:.85rem}
+  }
+
+  /* ---------- sections ---------- */
+  section{margin-top:44px;scroll-margin-top:190px}
+  @media (max-width:640px){section{scroll-margin-top:270px}}
+  h2{
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.5rem,4vw,2rem);
+    margin:0 0 6px;display:flex;align-items:center;gap:14px;
+  }
+  h2::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+  .section-lead{color:var(--muted);margin:0 0 22px}
+  .seal{
+    display:inline-grid;place-items:center;width:38px;height:38px;flex:none;
+    background:var(--vermilion);color:#fff;border-radius:8px;
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;
+  }
+
+  .poem-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:760px){.poem-grid{grid-template-columns:1fr}}
+  .poem-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .poem-card .poet{color:var(--muted);font-size:.92rem;font-weight:700;letter-spacing:.08em;margin:0}
+  .poem-card h3{font-family:"Noto Serif TC",serif;font-size:1.6rem;margin:4px 0 18px}
+  .poem-lines{
+    font-family:"Noto Serif TC",serif;font-weight:700;text-align:center;
+    font-size:clamp(1.25rem,4.4vw,1.55rem);letter-spacing:.12em;line-height:2.1;
+    background:var(--surface2);border-radius:14px;padding:20px 10px;margin:0 0 20px;
+  }
+  .poem-card h4{margin:20px 0 8px;font-size:1rem;color:var(--pine);letter-spacing:.1em}
+  .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .notes li{display:flex;gap:12px;align-items:baseline}
+  .notes .word{
+    flex:none;font-family:"Noto Serif TC",serif;font-weight:900;color:var(--vermilion);
+    min-width:3.2em;
+  }
+  .poem-card p{margin:0}
+  .author-note{
+    margin-top:20px;border-top:1px dashed var(--line);padding-top:14px;color:var(--muted);font-size:.95rem;
+  }
+  .author-note b{color:var(--ink)}
+
+  .compare{
+    margin-top:20px;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:24px 26px;box-shadow:var(--shadow);
+  }
+  .compare h3{font-family:"Noto Serif TC",serif;margin:0 0 14px;font-size:1.25rem}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+  @media (max-width:760px){.compare-grid{grid-template-columns:1fr}}
+  .compare-grid h4{margin:0 0 6px;color:var(--pine);font-size:.98rem;letter-spacing:.08em}
+  .compare-grid p{margin:0;font-size:.97rem}
+
+  /* ---------- 第十一課：故事線與詞語 ---------- */
+  .story-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:26px;box-shadow:var(--shadow);margin-top:20px;
+  }
+  .story-card h3{font-family:"Noto Serif TC",serif;margin:0 0 6px;font-size:1.25rem}
+  .story-card .lead{color:var(--muted);margin:0 0 18px}
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{
+    content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--line);
+  }
+  .timeline li{position:relative;padding:0 0 18px 52px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline .dot{
+    position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+    background:var(--pine);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.9rem;
+  }
+  @media (prefers-color-scheme: dark){.timeline .dot{color:#0b241b}}
+  .timeline b{font-family:"Noto Serif TC",serif;font-size:1.05rem}
+  .timeline p{margin:2px 0 0;color:var(--muted);font-size:.97rem}
+  .theme-box{
+    margin-top:22px;background:var(--surface2);border-radius:14px;padding:18px 20px;
+  }
+  .theme-box h4{margin:0 0 6px;color:var(--pine);letter-spacing:.1em;font-size:.98rem}
+  .theme-box p{margin:0}
+  .theme-box .quote{
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;color:var(--vermilion);
+  }
+  .vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.vocab-grid{grid-template-columns:1fr}}
+  .vocab-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;box-shadow:var(--shadow);
+  }
+  .vocab-card h3{
+    font-family:"Noto Serif TC",serif;margin:0 0 8px;font-size:1.2rem;color:var(--vermilion);
+  }
+  .vocab-card p{margin:0;font-size:.97rem}
+
+  /* ---------- questions ---------- */
+  .q-list{display:grid;gap:16px}
+  .q-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:22px 24px;box-shadow:var(--shadow);
+  }
+  .q-head{display:flex;gap:12px;align-items:flex-start}
+  .q-num{
+    flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+    background:var(--pine);color:#fff;font-weight:900;margin-top:2px;
+  }
+  @media (prefers-color-scheme: dark){.q-num{color:#0b241b}}
+  .q-text{margin:0;font-size:1.08rem;font-weight:500}
+  .q-text .poem-quote{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--pine)}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0 46px}
+  @media (max-width:640px){.options{grid-template-columns:1fr;margin-left:0}}
+  .opt{
+    text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:baseline;
+  }
+  .opt .letter{font-weight:900;color:var(--pine);flex:none}
+  .opt[aria-pressed="true"]{border-color:var(--pine);background:var(--surface2)}
+  .opt.correct{border-color:var(--good);background:var(--good-bg)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt:disabled{cursor:default;opacity:1}
+  .q-actions{margin:16px 0 0 46px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  @media (max-width:640px){.q-actions{margin-left:0}}
+  .check-btn{
+    border:0;background:var(--pine);color:#fff;font-weight:700;border-radius:999px;padding:10px 24px;
+  }
+  @media (prefers-color-scheme: dark){.check-btn{color:#0b241b}}
+  .check-btn:disabled{opacity:.45;cursor:not-allowed}
+  .feedback{font-weight:900}
+  .feedback.ok{color:var(--good)} .feedback.no{color:var(--bad)}
+  .explain{
+    margin:16px 0 0 46px;background:var(--surface2);border-radius:12px;padding:14px 18px;
+    font-size:.97rem;display:none;
+  }
+  @media (max-width:640px){.explain{margin-left:0}}
+  .explain.show{display:block}
+  .explain .ans{font-weight:900;color:var(--vermilion)}
+  .explain p{margin:4px 0 0}
+
+  .fill-row{margin:16px 0 0 46px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  @media (max-width:640px){.fill-row{margin-left:0}}
+  .fill-input{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:12px;padding:10px 16px;min-height:48px;width:min(260px,100%);
+    font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.1rem;text-align:center;
+  }
+  .fill-input.ok{border-color:var(--good);background:var(--good-bg)}
+  .fill-input.no{border-color:var(--bad);background:var(--bad-bg)}
+
+  .read-area{margin:16px 0 0 46px}
+  @media (max-width:640px){.read-area{margin-left:0}}
+  .read-area textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);
+    color:var(--ink);padding:14px 16px;min-height:96px;resize:vertical;line-height:1.7;
+  }
+  .read-area .q-actions{margin-left:0}
+  .word-count{color:var(--muted);font-size:.9rem;font-weight:700}
+
+  .writing-picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0 46px}
+  @media (max-width:640px){.writing-picks{grid-template-columns:1fr;margin-left:0}}
+  .writing-pick{
+    text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:14px;padding:16px 18px;line-height:1.6;
+  }
+  .writing-pick b{display:block;font-family:"Noto Serif TC",serif;color:var(--pine);margin-bottom:4px}
+  .writing-pick[aria-pressed="true"]{border-color:var(--pine);background:var(--surface2)}
+
+  .finish{
+    margin-top:48px;text-align:center;background:var(--pine-deep);color:#eef4ee;
+    border-radius:22px;padding:34px 24px;
+  }
+  .finish .big{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;margin:0 0 6px}
+  .finish p{margin:0;color:#c4d8c8}
+  .finish button{
+    margin-top:18px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;
+    border-radius:999px;padding:10px 26px;font-weight:700;
+  }
+  footer{margin-top:34px;color:var(--muted);font-size:.88rem;text-align:center}
+
+  @media print{
+    .toolbar,.finish button,.check-btn{display:none}
+    body{background:#fff}
+    .q-card,.poem-card,.compare,.story-card,.vocab-card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="lesson-tag" id="hero-tag">國語 · 第十一課</span>
+    <h1 id="hero-title" class="long">與達駭黑熊走入山林</h1>
+    <p class="sub" id="hero-sub"></p>
+    <div class="hero-poets" id="hero-chips"></div>
+  </div>
+  <svg class="mountains" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 L0 78 L140 34 L300 84 L470 22 L640 80 L800 40 L960 88 L1100 48 L1200 74 L1200 120 Z" fill="rgba(255,255,255,.14)"/>
+    <path d="M0 120 L0 96 L180 58 L360 100 L560 52 L760 102 L940 64 L1200 100 L1200 120 Z" fill="rgba(0,0,0,.22)"/>
+  </svg>
+</header>
+
+<div class="wrap">
+
+  <div class="toolbar">
+    <div class="lesson-switch" role="group" aria-label="選擇課程">
+      <button type="button" id="lesson-l10" aria-pressed="false"><small>國語 · 第十課</small>山中寄情</button>
+      <button type="button" id="lesson-l11" aria-pressed="true"><small>國語 · 第十一課</small>與達駭黑熊走入山林</button>
+    </div>
+    <div class="toolbar-row">
+      <div class="score" id="score" aria-live="polite">已作答 <b>0</b> / 16 題 · 答對 <b>0</b> 題</div>
+      <button type="button" class="reset-btn" id="reset">重做一次</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="頁面章節"></nav>
+    <p class="answer-note">先自己作答，再按「對答案」看對錯與解析。</p>
+  </div>
+
+  <!-- ================= 第十課 ================= -->
+  <div id="panel-l10" hidden>
+    <section id="l10-lesson">
+      <h2><span class="seal">讀</span>課文重點與字詞注釋</h2>
+      <p class="section-lead">先讀懂兩首詩，再開始作答。注意詩人如何用自然景物寄託對友人的情感。</p>
+
+      <div class="poem-grid">
+        <article class="poem-card">
+          <p class="poet">唐 · 王維（699–759）</p>
+          <h3>〈送別〉</h3>
+          <p class="poem-lines">山中相送罷，日暮掩柴扉。<br>春草明年綠，王孫歸不歸？</p>
+          <h4>字詞注釋</h4>
+          <ul class="notes">
+            <li><span class="word">罷</span><span>完畢。</span></li>
+            <li><span class="word">掩</span><span>關上。</span></li>
+            <li><span class="word">柴扉</span><span>以樹枝木幹做成的門，形容簡陋的居所。</span></li>
+            <li><span class="word">王孫</span><span>對他人的尊稱，這裡指友人。</span></li>
+          </ul>
+          <h4>語譯</h4>
+          <p>在山中送別友人之後，傍晚獨自關上柴門。春天的青草明年還會再綠，友人啊，你還會不會回來呢？</p>
+          <h4>賞析重點</h4>
+          <p>送友人離開山林，傍晚獨自關上柴門，顯得孤單。春草明年會再綠，友人何時再來卻不確定，一問之中，表達了對友人的看重與盼望他歸來的情感。</p>
+          <p class="author-note"><b>作者小檔案：</b>王維是唐朝山水田園詩人，作品「詩中有畫，畫中有詩」。</p>
+        </article>
+
+        <article class="poem-card">
+          <p class="poet">唐 · 韋應物（737–830？）</p>
+          <h3>〈秋夜寄丘員外〉</h3>
+          <p class="poem-lines">懷君屬秋夜，散步詠涼天。<br>空山松子落，幽人應未眠。</p>
+          <h4>字詞注釋</h4>
+          <ul class="notes">
+            <li><span class="word">丘員外</span><span>韋應物的好友，當時在山中隱居；員外是官職名稱。</span></li>
+            <li><span class="word">屬</span><span>正值。</span></li>
+            <li><span class="word">詠</span><span>歌唱、吟唱。</span></li>
+            <li><span class="word">幽人</span><span>隱居山林的人，這裡指丘員外。</span></li>
+          </ul>
+          <h4>語譯</h4>
+          <p>在這秋天的夜裡懷念你，我散步吟詠，感受夜晚的涼意。空山裡只聽見松果落地的聲音，隱居山中的你，應該也還沒有入睡吧。</p>
+          <h4>賞析重點</h4>
+          <p>秋夜懷念遠方的友人，散步吟詠、感受涼意；空山中只聽見松果落地，猜想友人也未入睡，表達深深的思念。</p>
+          <p class="author-note"><b>作者小檔案：</b>韋應物描寫山水田園，清靜閒適，詩句簡潔真誠。</p>
+        </article>
+      </div>
+
+      <div class="compare">
+        <h3>兩首詩，寄情的方式</h3>
+        <div class="compare-grid">
+          <div>
+            <h4>共同點</h4>
+            <p>都藉山中的自然景物，寄託對友人的情感——這正是「山中寄情」的意思。</p>
+          </div>
+          <div>
+            <h4>〈送別〉· 盼歸</h4>
+            <p>日暮、柴扉、春草：送別之後的孤單，以及盼望友人明年再來的期待。</p>
+          </div>
+          <div>
+            <h4>〈秋夜寄丘員外〉· 思念</h4>
+            <p>秋夜、涼天、松子落：夜裡懷念遠方友人，猜想他也未眠的思念。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="l10-choice">
+      <h2><span class="seal">選</span>選擇題</h2>
+      <p class="section-lead">共 10 題。選好答案後按「對答案」，立刻看解析。</p>
+      <div class="q-list" id="l10-choice-list"></div>
+    </section>
+
+    <section id="l10-fill">
+      <h2><span class="seal">填</span>填空題</h2>
+      <p class="section-lead">共 6 題。把詩句缺的字填進去，再對答案。</p>
+      <div class="q-list" id="l10-fill-list"></div>
+    </section>
+
+    <section id="l10-reading">
+      <h2><span class="seal">思</span>閱讀理解</h2>
+      <p class="section-lead">共 4 題。先寫下你的想法，再看參考答案對照。</p>
+      <div class="q-list" id="l10-reading-list"></div>
+    </section>
+  </div>
+
+  <!-- ================= 第十一課 ================= -->
+  <div id="panel-l11">
+    <section id="l11-lesson">
+      <h2><span class="seal">讀</span>課文重點</h2>
+      <p class="section-lead">小男孩跟著傳奇獵人爺爺走入山林，原本期待打獵的收穫，最後卻救了一隻小黑熊。先掌握人物與故事線，再開始作答。</p>
+
+      <div class="poem-grid">
+        <article class="poem-card">
+          <p class="poet">作者簡介</p>
+          <h3>乜寇‧索克魯曼</h3>
+          <p>西元一九七五年生，布農族作家。作品充滿對山野大地、萬物生靈的崇敬，帶領大家思考環境對生物、人類的重要性。</p>
+          <h4>本課出處</h4>
+          <p>改寫自《我的獵人爺爺──達駭黑熊》，繪者儲嘉慧。描述小男孩與爺爺上山打獵的經歷，帶出布農族的文化傳統。</p>
+          <p class="author-note"><b>關鍵詞：</b>布農族、山林智慧、傳統禁忌、守護生命。</p>
+        </article>
+
+        <article class="poem-card">
+          <p class="poet">人物</p>
+          <h3>爺爺「達駭黑熊」</h3>
+          <p>部落的傳奇獵人，身形高壯，臉上有一道黑熊抓傷的疤痕，大家都叫他「達駭黑熊」。</p>
+          <h4>其他人物</h4>
+          <ul class="notes">
+            <li><span class="word">小男孩</span><span>跟著爺爺上山，學到許多課本沒有的山林智慧。</span></li>
+            <li><span class="word">奶奶</span><span>最後點出：救了小黑熊才是「真正的收穫」。</span></li>
+            <li><span class="word">小黑熊</span><span>被倒下的巨木壓傷，奄奄一息，後來被黑熊媽媽接走。</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="story-card">
+        <h3>故事線</h3>
+        <p class="lead">從小米田到獵寮，再回到家——沒有獵到獵物，卻有真正的收穫。</p>
+        <ol class="timeline">
+          <li><span class="dot">1</span><b>小米田趕鳥</b>
+            <p>金黃色的小米田成熟，小男孩拉起綁滿鐵罐的繩子，鐵罐咚咚作響，把小鳥嚇走；他很期待小米收成後跟爺爺走入山林。</p></li>
+          <li><span class="dot">2</span><b>夢見巨木倒下</b>
+            <p>小男孩夢見一棵巨木倒下，爺爺眼睛一亮說這是好夢，答應小米收成後帶他上山碰運氣。</p></li>
+          <li><span class="dot">3</span><b>星夜出發，遇卡斯卡斯鳥</b>
+            <p>天未亮整裝出發，滿天星星；天微亮時卡斯卡斯鳥從左邊飛來、聲音響亮，爺爺說這表示將有好運。沿路爺爺教他豐富的山林智慧。</p></li>
+          <li><span class="dot">4</span><b>暴雨躲進獵寮，營火說故事</b>
+            <p>下午仍沒獵到獵物，閃電大雨來襲，祖孫躲進山壁底下的獵寮。夜裡爺爺說起年輕時與黑熊搏鬥、臉上留下疤痕的往事。</p></li>
+          <li><span class="dot">5</span><b>忌殺黑熊的禁忌與名字由來</b>
+            <p>布農族忌殺黑熊；爺爺當年不得已殺了黑熊，依禁忌留在山上一個月把熊肉吃完，回家時毛髮長得像黑熊，因此被叫「達駭黑熊」。</p></li>
+          <li><span class="dot">6</span><b>閃電倒木，救援小黑熊</b>
+            <p>閃電使巨木倒下，壓傷小黑熊。祖孫合力移開樹枝，小男孩背小熊回獵寮，爺爺整夜守護並向上天祈禱。</p></li>
+          <li><span class="dot">7</span><b>唱熊歌，黑熊媽媽來接</b>
+            <p>次日遠處傳來吼聲，祖孫唱起熊歌，讓黑熊媽媽依著歌聲找到小黑熊；小熊醒來，跟著媽媽離去，轉頭吼了幾聲像在道別。</p></li>
+          <li><span class="dot">8</span><b>真正的收穫</b>
+            <p>回到家，奶奶笑著說救了小黑熊才是真正的收穫；爺爺說：「那你也是『達駭黑熊』了。」</p></li>
+        </ol>
+        <div class="theme-box">
+          <h4>主題</h4>
+          <p>敬畏山林、遵守傳統禁忌、守護生命。<span class="quote">收穫不只是獵物，也可以是救了一條生命。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="l11-vocab">
+      <h2><span class="seal">詞</span>詞語小站</h2>
+      <p class="section-lead">先弄懂這些詞語和傳統，再作答會更順利。</p>
+      <div class="vocab-grid">
+        <article class="vocab-card"><h3>夢見巨木倒下</h3>
+          <p>課文註解：預視獵人在狩獵期間可以不費吹灰之力，就有大型的獵物自然倒在眼前。所以爺爺說這是好夢。</p></article>
+        <article class="vocab-card"><h3>塔克頓（黑影）</h3>
+          <p>課文註解：「黑熊」的代稱，用來形容黑熊像一道黑影一樣，在山林裡移動。爺爺看見黑影時驚慌大喊「塔克頓！」</p></article>
+        <article class="vocab-card"><h3>卡斯卡斯鳥</h3>
+          <p>爺爺說牠們從左邊飛來、聲音響亮，聽到這聲音就表示將有好運。</p></article>
+        <article class="vocab-card"><h3>獵寮</h3>
+          <p>獵人在山裡臨時的家。暴雨時，爺爺帶小男孩躲進山壁底下的獵寮。</p></article>
+        <article class="vocab-card"><h3>布農族忌殺黑熊</h3>
+          <p>部落傳說認為，殺害黑熊除了會造成食物短缺，還會為家中帶來不幸，甚至導致家族的沒落。因此布農族忌殺黑熊，爺爺殺熊後也沒有一點自豪。</p></article>
+        <article class="vocab-card"><h3>「達駭黑熊」的由來</h3>
+          <p>爺爺不得已殺了黑熊後，依傳統禁忌不把熊肉帶回部落，也不能棄置山林，一個人留在山上把熊肉吃完。一個月後回家，毛髮長得像一隻黑熊，從此人們叫他「達駭黑熊」。</p></article>
+        <article class="vocab-card"><h3>奄奄一息</h3>
+          <p>氣息微弱、快要死去的樣子。被巨木壓傷的小黑熊奄奄一息，不時發出痛苦的哀鳴。</p></article>
+        <article class="vocab-card"><h3>崇敬</h3>
+          <p>尊敬、敬仰。作者的作品充滿對山野大地、萬物生靈的崇敬。</p></article>
+      </div>
+    </section>
+
+    <section id="l11-prethink">
+      <h2><span class="seal">想</span>先想一想</h2>
+      <p class="section-lead">作答前先猜猜看，讀完課文重點後再對照思考提示。</p>
+      <div class="q-list" id="l11-prethink-list"></div>
+    </section>
+
+    <section id="l11-choice">
+      <h2><span class="seal">選</span>理解選擇題</h2>
+      <p class="section-lead">共 10 題。選好答案後按「對答案」，立刻看解析。</p>
+      <div class="q-list" id="l11-choice-list"></div>
+    </section>
+
+    <section id="l11-fill">
+      <h2><span class="seal">填</span>填空題</h2>
+      <p class="section-lead">共 6 題。依課文內容，把缺的詞語填進去，再對答案。</p>
+      <div class="q-list" id="l11-fill-list"></div>
+    </section>
+
+    <section id="l11-discuss">
+      <h2><span class="seal">論</span>討論題</h2>
+      <p class="section-lead">共 3 題。先寫下你的想法，再看討論方向對照。</p>
+      <div class="q-list" id="l11-discuss-list"></div>
+
+      <div class="q-card" style="margin-top:16px">
+        <div class="q-head">
+          <span class="q-num">寫</span>
+          <p class="q-text">小寫作（2 選 1）：選一個題目，寫下你的作品。</p>
+        </div>
+        <div class="writing-picks" role="group" aria-label="小寫作題目選擇">
+          <button type="button" class="writing-pick" id="writing-pick-1" aria-pressed="false">
+            <b>題目一 · 感謝信</b>以小黑熊的角度，寫一封感謝信給祖孫倆（100–150 字）。
+          </button>
+          <button type="button" class="writing-pick" id="writing-pick-2" aria-pressed="false">
+            <b>題目二 · 山林智慧</b>寫下你從爺爺身上學到的三件「山林智慧」，並說明你會怎麼用在生活中。
+          </button>
+        </div>
+        <div class="read-area">
+          <textarea id="writing-text" placeholder="先選一個題目，再開始寫……" aria-label="小寫作作答"></textarea>
+          <div class="q-actions">
+            <button type="button" class="check-btn" id="writing-hint-btn">看寫作提示</button>
+            <span class="word-count" id="writing-count" aria-live="polite">目前 0 字</span>
+          </div>
+        </div>
+        <div class="explain" id="writing-hint">
+          <div><span class="ans">寫作提示</span></div>
+          <p id="writing-hint-text">先選一個題目，提示會依題目出現。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="finish">
+    <p class="big" id="finish-title">作答進度</p>
+    <p id="finish-text">完成選擇題與填空題後，這裡會告訴你總成績。</p>
+    <button type="button" id="reset2">全部重做</button>
+  </div>
+
+  <footer id="footer">第十一課〈與達駭黑熊走入山林〉· 改寫自乜寇‧索克魯曼《我的獵人爺爺──達駭黑熊》</footer>
+</div>
+
+<script>
+/* ================= 資料 ================= */
+var LESSONS = {
+  l10: {
+    tag:'國語 · 第十課', title:'山中寄情', long:false,
+    sub:'兩位詩人，兩座山。一個在日暮送別友人，一個在秋夜懷念遠方——把說不出口的情感，都寄託在山中的景物裡。',
+    chips:[['王維〈送別〉','春草明年綠'],['韋應物〈秋夜寄丘員外〉','空山松子落']],
+    nav:[['#l10-lesson','課文重點'],['#l10-choice','選擇題'],['#l10-fill','填空題'],['#l10-reading','閱讀理解']],
+    footer:'第十課〈山中寄情〉· 王維〈送別〉／韋應物〈秋夜寄丘員外〉',
+    doneAll:'全對！兩首詩的字詞、詩意和寄情方式都掌握了。',
+    doneSome:'把答錯的題目解析再看一次，想想詩人是怎麼用景物寄託情感的。',
+    choice:[
+      { q:'〈送別〉「日暮掩柴扉」中，「掩」是什麼意思？',
+        opts:['遮住眼睛','關上','掩埋','躲藏'], ans:'QQ==',
+        why:'k+nig6PEjPXjkvnGh+f1it2nivXxiPDuj+7tiu7nyO/ik/fuh/DsleHoipHhh9zHkNvTif3BhuKHhPjpiszrj/HEgPjlwtHjnO71hOHLldfigrfpitjKkffHiPT2iNeUiuvDhvTtjvrviu7n' },
+      { q:'〈送別〉中的「柴扉」指的是什麼？',
+        opts:['用樹枝木幹做成的門，形容簡陋的居所','刻著花紋的華麗大門','柴房的窗戶','山上的籬笆'], ans:'QA==',
+        why:'lvbag6Tkie3BkNrMiNjQiPuwi/Pdi83YjO/qj+b1yvfrnPj0jtXil/3GgZPrisjMkc/QicDIh/ymivXxi8Xkj+fwhtLpydTwncvbh+D2le7UgJzci83Dk/X2iMTSif+pi9fwh+n9iu7y' },
+      { q:'「春草明年綠，王孫歸不歸？」中的「王孫」指的是誰？',
+        opts:['王爺的孫子','詩人自己','友人','路過的旅人'], ans:'Qg==',
+        why:'k+nigqPmitjFl+HkiOjGi9WgidTjis7bjvT0jN7vysXemtL4iOn3mMrPg6Hqh9fFneHoi/jMif+piOD+is7biu7y' },
+      { q:'「春草明年綠」和「王孫歸不歸」放在一起，表達了什麼情感？',
+        opts:['春草年年都會綠，友人何時再來卻不確定，表達看重與盼望','擔心春草明年不會再綠','抱怨友人不告而別','讚美春天的景色美麗'], ans:'QA==',
+        why:'lvHLjaDkie3gkdjdiOzqi+OgitnVgcjtj/bfjszfyMP1kvTwjtX1leblgZfXi8j7kvjri/bkituriOLOiszsjszKjMD/zu3tkOvdhvLWldnjgqjKgMnikc7Ci/fThsyEidXPi8TsjOH7jdTfyvfrkvL/iO7jmOHpgrbRien1l+Hr' },
+      { q:'王維的詩有什麼特色？',
+        opts:['氣勢磅礡','詩中有畫，畫中有詩','用字艱深難懂','多寫戰爭場面'], ans:'QQ==',
+        why:'l+flgpvAie3BkfX5iOz0i9Sci9/BieDRjPLigcfMydfVmtL4hdTylfrvhq3hh9zHkNnEiOzgifCGgtP5ieHKjdbdj/LsxcTGlu75jtXimMfugZb7iO/qnMjAi8DYi+aii8PWhsf/jdbwjNfgyvjElu72' },
+      { q:'〈秋夜寄丘員外〉「懷君屬秋夜」中，「屬」是什麼意思？',
+        opts:['屬於','家屬','正值','囑咐'], ans:'Qg==',
+        why:'k+nigJzBjPXjkvnGiN3Ki+WRivXxiPDuj+7thtL/y+rYkNHBhdTOl/Pqg7TvivX3m93liN3Ki+WRisj+i9DIjvT0jMr5y/T1lu72' },
+      { q:'「幽人應未眠」中的「幽人」指的是誰？',
+        opts:['夜裡的路人','隱居山林的丘員外','詩人自己','山中的獵人'], ans:'QQ==',
+        why:'k+nigJTQi8/Ul+HkiOjGh/+ciN7wi8XQj/DnjvThydfVmtL4iOn3mMrPg6HqhurlkubgifnAif+piMrIi/vqjdbojP3EyMn5mtL4hvzYlvDsgZb7iunGkdDYisjEh/+ciN7wjfTj' },
+      { q:'「空山松子落」這一句營造了什麼氣氛？',
+        opts:['熱鬧喧嘩','山中十分寂靜，連松果落地的聲音都聽得見','風雨交加','鳥獸奔跑'], ans:'QQ==',
+        why:'l8DUgJzch9bPke7DhvHUhsOmi/LLiOr9gf7NjPLVwtHjnc/chs3UlfL1gLzFhujwkdnRi97gh/ixgtP5is3+gcDjgcfMydfVkvTwh+nzldbbg7bZhtTBktbYi/jujeWv' },
+      { q:'韋應物的詩風有什麼特色？',
+        opts:['清靜閒適，詩句簡潔真誠','華麗鋪張','幽默風趣','悲憤激昂'], ans:'QA==',
+        why:'mfblg6rkiPzHku7mi9/Ci9Sci9/BieDRjPLihtLpy9XqnPPoiP/8mejHipHhh9zHke7MicDIiNi5ivPqht7Biu7y' },
+      { q:'這兩首詩的共同點是什麼？',
+        opts:['都寫春天景色','都藉山中的自然景物，寄託對友人的情感','都描寫戰爭','都寫詩人自己的豐功偉業'], ans:'QQ==',
+        why:'k+nmjK3siv3Ll+HgieTBiP2IheL8i9vlgcbnjvXZy/H0mtL4gunml87lgInxitrqkNnxi+PIi8G7ju/8ieDJj/POjMP1xf3SkMHwicH5lunzgJLYjfX6luH9h/PUhvKkiN7EiszMj/ffjufMyMLrncbjhNnjleblgZfXiO/qkuLsiPT2gdmhi8LWiOzOiu78jN/UydXCkMHwh+rrk+njhq3v' }
+    ],
+    fill:[
+      { q:'山中相送＿＿，日暮掩柴扉。', ans:'l9TZ',
+        why:'k+nigpDajPXjkvnGi97lifCPivXxiPDuj+7thtL/xO3ukObRhObllNPUgZTmisvim93li/LkiPy3iuLdhvPLgPnsjdbvy/LbnPj0guns' },
+      { q:'春草明年＿＿，王孫歸不歸？', ans:'l9/O',
+        why:'lvHLjaDkie3gkdjdh/LtiPmuiOn4icLBhtL8jOHuydfVkOPPhdHjl/bLgZD4iezskefkis7vgdmhivTJiOj6jdf7j+3gyvbOkPLciOn3lNHugLjijPXs' },
+      { q:'懷君＿＿秋夜，散步詠涼天。', ans:'ldjC',
+        why:'k+nigJzBjPXjkvnGiN3Ki+WRivXxiPDuj+7thtL/y+rYkNHBhdTOl/Pqg7TvivX3m93liN3Ki+WRisj+i9D9iu7y' },
+      { q:'散步＿＿涼天。', ans:'mMDO',
+        why:'k+nijYTNjPXjkvnGiN3li/Gcju/0i+T+jPrBhtL/xcTGkdTOh/zNlsTLgL3yh9zOm93liPT2i+q6isj+i9D9jvT0j9jZy+nglu72' },
+      { q:'空山＿＿落，幽人應未眠。', ans:'lvTQgID9',
+        why:'l8DUgJzch9bPke7DhvHUhsOmi/LLiOr9htL4j/PbyMD/mtL9ifnTlfXegrfph/Tcnf7agczlh8SCiOjPi8XQjdbdjvThyMLtnPPoguns' },
+      { q:'幽人應未＿＿。', ans:'l/XO',
+        why:'mMDHgZfXiPnykuLah+rYi9SoiN7EiszMjvT0jOHuydfVkdfriOvqltv8g7HkivDLk/zIgczlhsSFhO7hiPT8jNHFiu7n' }
+    ],
+    openGroups:[
+      { listId:'l10-reading-list', btn:'看參考答案', refLabel:'參考答案', items:[
+        { q:'〈送別〉前兩句「山中相送罷，日暮掩柴扉」描寫了什麼畫面？詩人的心情如何？',
+          ref:'mMDHgZfXiunGkdDYisjEh+WsiOfQi/vqjdTKgPXHxPvkmtL4hOvjlvD0g7TviPjGnObDh+f1it2ni/DBh+Lhiu7yjujUxMHIkvTwhvLWmOj0gpj9iejxl+Hoi//Di+yEhejfi8PQjdbwjdTfwtHjkvvfiPTMmcjBgJP6itjKkffHgczlityyi9r0h+jTjOnKjdboy+DHlu72' },
+        { q:'王維為什麼要問「王孫歸不歸」？這一問表達了什麼？',
+          ref:'lvHLjaDkie3gkdjdisjpi8u3i/P2i/LsjtjQhtLpyOLkkdTOhdT7lvDsgKvgi8vokezSisjkiceXiMHvjfTjgcfZjdTfyvnHkszOhMf0l/Pqg7XIh/jnkdHkifXOit2gis3Pi9r7jvT0j8Pdy/HwmtL4icjGmej6gJ3givrlkNvTiertifmmhOj4gcjtjdXVjOHvyvbTk/LvhdL4le/jgZPriO/qkuLsiPT2jeWv' },
+        { q:'〈秋夜寄丘員外〉中，詩人如何猜想友人還沒睡？從哪一句可以看出來？',
+          ref:'ldfwhq3hiNzUkdDYiO3Xi8i9hf/IgcjtjNfNjdTfy+rmk/LehvXOk+njgKLCi87Lk/3ii/fTgdm3isbPi8XQjMHygPP5yNP4kOHeiejTmM/lg7DTievynPHUi+zZgdmhhcbcis7bjuLsj+3WxPfekN/xhNjflNHDgrfpivrlkNvTisn2h+epi/Pfi/HEjvPRi+7xz+37kOvdhdPUmfP6jbz6hvTOkvfQgczli/Whi8fWi+jJjMrsgc3Ey+3ykNHBhNTSlsTKhq3v' },
+        { q:'比較兩首詩：它們寄託情感的方式有什麼相同和不同的地方？',
+          ref:'l/LWgL3hgMn0neLUhufgi9ScidfYie7lgenajurTy/TAkufdhMbqmMH5gJ3givrlkNvTiertiOaoi+vqjfTjjdb9jP7pwtH1lu78iOnvleHLhq3kitrFkvbMiOrHjeWsi/DBiP3ogeb3j/bAxeDmmtL4h/HBmenvgKXIisvik/vti93Ni/ODhefyie/dj8PIhtL+zu3nksn/hM3ylcbqgZX1iubPkcX/jfDgi8qGisj+i9D9iu7xj9jZyMnGnebzh/TQlcT+jb3QgMnikvnGi9T1hsaMi+jCi8vUgO/Qj/jcyOLkkdTOhvPqlunzgJLYjPXs' }
+      ]}
+    ]
+  },
+  l11: {
+    tag:'國語 · 第十一課', title:'與達駭黑熊走入山林', long:true,
+    sub:'跟著布農族傳奇獵人爺爺走入山林：夢見巨木、卡斯卡斯鳥、暴雨獵寮，還有一隻等著媽媽的小黑熊。沒有獵到獵物，卻有真正的收穫。',
+    chips:[['乜寇‧索克魯曼','布農族作家'],['真正的收穫','救了小黑熊']],
+    nav:[['#l11-lesson','課文重點'],['#l11-vocab','詞語小站'],['#l11-choice','選擇題'],['#l11-fill','填空題'],['#l11-discuss','討論與寫作']],
+    footer:'第十一課〈與達駭黑熊走入山林〉· 改寫自乜寇‧索克魯曼《我的獵人爺爺──達駭黑熊》',
+    doneAll:'全對！故事線、禁忌與「真正的收穫」都掌握了。',
+    doneSome:'把答錯的題目解析再看一次，回想祖孫倆在山林裡的經歷。',
+    choice:[
+      { q:'小男孩怎樣趕走來吃小米的鳥？',
+        opts:['拉起綁滿鐵罐的繩子，鐵罐咚咚作響把小鳥嚇走','站在小米田裡大聲喊叫','撒下網子把小鳥抓住','放一隻假的黑熊在田邊'], ans:'QA==',
+        why:'ldnhgpzeif3+k+f2iOnrgdmhiN/6ieDWjMPZj+XsxdjYktj1h9LRmfnbgpD9iO/qk9jAi935gdmhhP/AicnxjPzqjPz/ydDznPHLjtXildnfgKLCi87Lkuvji8Dmh9aIiPXyhsHRiu7y' },
+      { q:'爺爺為什麼說夢見巨木倒下是好夢？',
+        opts:['表示明天天氣會放晴','預視狩獵時會有大型獵物自然倒在眼前，不費吹灰之力','表示小米會大豐收','表示山路會變得好走'], ans:'QQ==',
+        why:'lNfzjYffiePpnMnShtfKgdmhiMvXhtLqjNnYj/LNyO39kdb/iMn+mM/4gqDYi8/Ukf3BifvAieiYi/Pqh+LyjOHfjdXAydXindzPhPnXl+jegZTmiv/1m93li8DYiPmkiMvSi+rqjvT0juPQyuTGnenehu3Ylen8gLHFiOnSkejkjfDr' },
+      { q:'卡斯卡斯鳥出現時，爺爺說代表什麼？',
+        opts:['快要下大雨了','附近有黑熊出沒','牠們從左邊飛來、聲音響亮，表示將有好運','已經到達獵場了'], ans:'Qg==',
+        why:'l+HUgqXXh9/EkezIiObGi+iMi/nah8fEjNDujNnDxO/lnM3vhdfon9Xijazfhurdnf7WisrHgdmhhe7Ii/zRgO7pge/XxPLckN7FicjGl83Ug6X8ivX/kdHuiOzgi8CQhO7+jfTj' },
+      { q:'爺爺臉上的疤痕是怎麼來的？',
+        opts:['小時候跌倒受傷','年輕時與黑熊搏鬥，被黑熊抓傷的','在小米田工作時被鐵罐劃傷','被倒下的巨木壓傷'], ans:'QQ==',
+        why:'ldDajZH4iezsk+nTifjTi/mFiN7EhtfAgO/3jObVxNb+kuj+h/vclNfoipHhiPfUkNvviMTSi/SQidf4i8r2jNnCj+XxyOXvk8DOhdPol+DOipHhh/LnkNnjiertifOJivjgiNnCj/bfgNX0yuvlk+TnhOvZl/Pqhq3v' },
+      { q:'布農族為什麼忌殺黑熊？',
+        opts:['黑熊的肉不好吃','黑熊跑得太快抓不到','傳說認為殺害黑熊會造成食物短缺、帶來不幸，甚至導致家族沒落','黑熊是部落飼養的動物'], ans:'Qg==',
+        why:'merGjb3QivfdnMvDhtrkieeXgtP5iNrbjMDDgNX0yuvlnPfQhdPolvXtjK3Nif3+ncL2ifnAifqAitPPgcjtgOz0j/Lmyu/VkMDChdHDldHYgZPri83jkdjRgczlifG3hejGi8TvgenEjMDTy/rgkvTwh9v8mPnThq3v' },
+      { q:'爺爺殺了黑熊之後，為什麼一個人留在山上一個月？',
+        opts:['依傳統禁忌，熊肉不能帶回部落，也不能棄置山林，他留在山上把熊肉吃完','他迷路找不到回家的路','他想再獵一隻更大的獵物','他在山上蓋獵寮'], ans:'QA==',
+        why:'lNfzgK/eiMDfk8foi8/lgdmhiun/hvbojdb9jNbTyPbxnO3cifnTk+nvgZTyi83jnOLUiNPtidiDiN7EiOr2htL8jubfyuXVkvvthPXGldjfgZXnif/kk+fjhvLgi/WuiMH5gcj6jPXujMDTy/Ttk8HviMLAmfzZgJP6ivbhndr4ifbjgdmhiPTViNnFgczbjOHOzu3jnO/giM7DmdL/gqvnjPXjl+Hr' },
+      { q:'小黑熊是怎麼受傷的？祖孫倆做了什麼？',
+        opts:['小黑熊掉進陷阱，祖孫倆把牠拉出來','閃電使巨木倒下壓傷小黑熊；祖孫移開樹枝，男孩背牠回獵寮，爺爺整夜守護祈禱','小黑熊被其他動物咬傷，祖孫倆幫牠包紮','小黑熊自己跑進獵寮，祖孫倆餵牠吃東西'], ans:'QQ==',
+        why:'mf/tjLbWh+XTkf3BiNPHiPu6hczUgcjtjNnYj/LNyO39kdb/hMr9levZgJ3ihs7/k+fjjfDricC7iMLei+TpjOTrjsnexPvkk8bNh/fzn9XigJ3iiOHZkczAhvPli9Wiiun/i+//juPFjMHLwtHjkubOhuHUlvzagInxitvmnMzeisjPi/W8idf/i9DIjsv4jsjUzu3t' },
+      { q:'祖孫倆為什麼唱熊歌？',
+        opts:['慶祝獵到獵物','哄小黑熊睡覺','讓黑熊媽媽依著歌聲找到小黑熊','把其他野獸嚇走'], ans:'Qg==',
+        why:'l+HUgqXXh9/Em93zjfDliO28iO/kisrnjPrBjujvy8DjmtL4icf9mdL/gqvnit/TkcvUi//Git6IidHohuX2j8P8ge/XydPpk+fKhNnhmdL/gqvnjPXsl+HkiN3lhuSfiO3Gh/Xsj/vEjNTCyNzek/Djguns' },
+      { q:'奶奶說的「真正的收穫」是什麼？',
+        opts:['獵到一隻大獵物','小米大豐收','學會唱熊歌','不是獵物，而是救了小黑熊、守護了生命'], ans:'Qw==',
+        why:'l8z4gIDGicf8kv3gif3ci+2diuLAif3IhtL8jMvTyMjZkOPPhsX/mPj5jYfHgMn0l+Hlh/DwiOygi/faiej+j8PTjvThy/nZksffjtXilfLOgq/Xi8jOkvT4isrvi9WihNTkifLrhtLxiu7o' },
+      { q:'爺爺最後說「那你也是『達駭黑熊』了」，是什麼意思？',
+        opts:['男孩的毛髮也長得像黑熊','男孩也經歷了與黑熊有關的山林考驗，以守護生命承接爺爺的精神與名字','男孩以後也要當獵人殺黑熊','男孩臉上也多了疤痕'], ans:'QQ==',
+        why:'l/3ZgIDEiMP9kszeisrvhu2qhNTkifLrj/L5gPn5yvfrne73iMD5n9XigZXLi87Lkc/hht3eifGyiP7Iie7lgc/8jOXwy+TQk+DRhdPol+HUgqXXiO/qk9PXidX3hu2qiP/4i9n2iu7y' }
+    ],
+    fill:[
+      { q:'一發現小鳥飛來，我會拉起綁滿＿＿的繩子，咚咚作響把小鳥嚇走。', ans:'mfnbgpD9',
+        why:'l9/vg5bShuXbk9z5iertidyEiMLliszhj+X5htLpxP3aktPkhPv0lfv0gZDxhurRm93li8DYi+qCidTQiP7rjdD2jP7myN3gkt/HhvPqldnhjJ7Iiu/pnNTZjfDr' },
+      { q:'這天晚上，我做了個奇怪的夢，夢見一棵＿＿倒下。', ans:'ld7Gg7HF',
+        why:'lc3MjYvmisLGkv3Bi/D7it2mi/fai9HcjMrShtLpxM3/ncjihuLHl+Tbg7Tvientkv3gi9TOi/umiuLAif3IgenajurTyO39kPLchvXSleDjhq3v' },
+      { q:'爺爺說：「這就是＿＿，是獵人在山裡臨時的家。」', ans:'l+TbgILD',
+        why:'lvPajLbFiezsk8T/i93Cht+fhO/Hi8XQjM3xjNTwydXkkvTwhuTblcbAipHhhvfNkvnGif3cit+XiPPdi8XQgc3RgenNy/TtkvTwhMfYk+ns' },
+      { q:'爺爺說：「我們布農族＿＿黑熊。」', ans:'ldbig4PX',
+        why:'ldHtjZPfieLhkd7liN7Th968iun/gcj7jOzDgcTPxcfikuzOh8fUlcfdjJb8iPPkkv3qh/DJiO29hMzqif3IjvHdjtLfzu3ukNbChdfolNHjgJTVgMnik/Xzhvfai9WjhejBi9rXj/n/j9z3xf3Slu72' },
+      { q:'爺爺似乎看見什麼，驚慌大喊：「＿＿！」', ans:'lcj6gKjmhtX9',
+        why:'k+nigIz5ivDlncH6jfDkiP2ChNTkifLrjvT0jdXGysXemtL4hNTMlcfXjJb8iPPkkeLmisjph+S+hNTki8nQjPLYjN/Uy/P4nc3Vhs7VleL7hq3v' },
+      { q:'爺爺說：「我們來唱＿＿，讓黑熊媽媽可以依著歌聲來找小黑熊。」', ans:'l+/kg4Dh',
+        why:'l8z4gIDGiuXmkfXYifbjiMihgtP5iNntge/Cj/fnxMb3k/f2hdTglevdjKzgisTfkv/+gczlh968iun/i97cjMTNjdD4xfz4k8P4iejcluDQgKXdisXhndr4ifbjjeWv' }
+    ],
+    openGroups:[
+      { listId:'l11-prethink-list', btn:'看思考提示', refLabel:'思考提示', items:[
+        { q:'如果上山打獵卻沒有獵到任何獵物，算不算「沒有收穫」？為什麼？',
+          ref:'lebBgZbIivDmkuLaiPPagdm3hO/siszhgdjvjsvzyMDEnPXihu3Yltv8g7HkiPjbkenZif3cieyEgtP5i/naj/vhjdTjyN3gnNXlhu/kk+nsgIjbitDYnMvDh/DwiOygi/fajfTtjvLvj8PGyvfrk/rChsDFk+njh635jfX6kvXfidnCit2giODfiOzOjuPFjufMwtHjkdfrhObBlNLLg7XCitvmnMzeisrvit2ti83oieD+jP/Niu7kyMDXkObEhdPoldjfg7P6iezUkuTOjfDr' },
+        { q:'爺爺為什麼被叫做「達駭黑熊」？先猜猜看，再對答案。',
+          ref:'l+HUgqXXiszanN38iOnrit2giNHii8PTj8DKjdTjxNb+kuj+jtXilNfzgK/eiMDfk8foi8/lifC0iPPdi8XQjdb6jdblyO3kk/L8h+Pkl+/kja/kiuXtkc/lgczli/6ziMHDiO3jj8HrgMXLxPjYkNDjhOrhlNHujLfWhs7/k+fjgczli8CbiMrDis3+jPT3jdTjydXvndnHjtXildfwjK/OiezskNvTi/D4i9WciODeis/3iu78gO/xxMrCnNXlhu/kk+njhq3v' }
+      ]},
+      { listId:'l11-discuss-list', btn:'看討論方向', refLabel:'討論方向', items:[
+        { q:'爺爺年輕時殺了黑熊，卻一點也不自豪，為什麼？',
+          ref:'lfLOgq/Xis3tnN/biOfmi9qhi8HPh8/wjuj6htL/yO/cncTeicPjl+vUg4PXitvdndr4ifbjiPmuhO/ViPzxgM3vjufMyvLCktLOgunvl+vUgIPbi83Dkdnfis7vit2giNbNgcjtjvrqgenWyN3hnenAhMfYlv7hg5//h+XTl+HrifjTie2Xi/faifbbjdT2j9reyPzSkdb5hNf5ld7cg6Tgif76kenpgczli9WgiN7EiOr2geb3jvr6yPzSk+nDifj5lvzCgrjigMnikujpisvMiNe/i/P8hvPLgd/ajvThysjxk+3xguns' },
+        { q:'如果你是小男孩，聽到黑熊媽媽的吼聲時，你會怎麼做？',
+          ref:'mMPcg7vqh9bPk8T/i93Ci/Gciun/iNntjNLljN7rxNb+kuj+hMPTlcPTipHhivPjnNvbi+zBieiYiMDbi8rtgPPShtLpxcP8kMTJhMPTlcfngJLuifzQkenZi8DmieOnju/3i/vOjdXVgcbrxcb5mtLuhuvUlNLujJfRh9PvnNvbhsXeiturgtPqh/T4j8bTjO//yMvtkdPhhPnilvDsgZLwh9jZkdHmifbjjeWsiMXIi97cjPz8genPyNremtLr' },
+        { q:'你覺得「收穫」還可以是什麼？舉一個你生活中的例子。',
+          ref:'lfjSg6rkitDYkcTfierthsycgtPviODXjsfbjdboyOLFk/bbhNf5leHeg7Dch9DRm93lisn2i+qCidTQiOzOjNfbjOTMydfpkObRhdPUk+nvgIDViv3ekvfZiOzFit+mju/0i9rpgcPHjdTjyvnwkP/JjtXiluH4g7XCh/3pkc/fisrTi+CciNXTie7ljdbwj8DQytv8k8PDgunsmOHngZPmiezsnMvDiMjsiMC3ju/5i8r2jObAjdTjydbvnNTIgunvl+vUgZbths/Sk+7khsLdjeWgju/3' }
+      ]}
+    ]
+  }
+};
+
+var LETTERS = ['A','B','C','D'];
+/* 答案與解析以編碼存放，作答後才解碼顯示，頁面初始 DOM 不含答案文字。 */
+function decodePayload(payload){
+  var key = 'pine-mountain';
+  var raw = atob(payload);
+  var bytes = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+var current = 'l11';
+var built = {};   // key -> {choiceCards, fillCards, openCards, state}
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function buildLesson(key){
+  var data = LESSONS[key];
+  var state = { choice:{}, fill:{} };
+  var choiceCards = [], fillCards = [], openCards = [];
+
+  /* 選擇題 */
+  var choiceList = document.getElementById(key + '-choice-list');
+  data.choice.forEach(function(item, i){
+    var card = el('article','q-card');
+    var head = el('div','q-head');
+    head.appendChild(el('span','q-num', String(i+1)));
+    head.appendChild(el('p','q-text', item.q));
+    card.appendChild(head);
+
+    var opts = el('div','options');
+    item.opts.forEach(function(text, j){
+      var b = el('button','opt');
+      b.type = 'button';
+      b.setAttribute('aria-pressed','false');
+      b.appendChild(el('span','letter', LETTERS[j]));
+      b.appendChild(el('span', null, text));
+      b.addEventListener('click', function(){
+        if (state.choice[i] && state.choice[i].checked) return;
+        state.choice[i] = { picked:j, checked:false, correct:false };
+        Array.prototype.forEach.call(opts.children, function(o,k){
+          o.setAttribute('aria-pressed', k===j ? 'true' : 'false');
+        });
+        checkBtn.disabled = false;
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+
+    var actions = el('div','q-actions');
+    var checkBtn = el('button','check-btn','對答案');
+    checkBtn.type = 'button';
+    checkBtn.disabled = true;
+    var fb = el('span','feedback');
+    fb.setAttribute('aria-live','polite');
+    actions.appendChild(checkBtn);
+    actions.appendChild(fb);
+    card.appendChild(actions);
+
+    var explain = el('div','explain');
+    card.appendChild(explain);
+
+    checkBtn.addEventListener('click', function(){
+      var s = state.choice[i];
+      if (!s || s.checked) return;
+      s.checked = true;
+      var correctIdx = parseInt(decodePayload(item.ans), 10);
+      s.correct = (s.picked === correctIdx);
+      Array.prototype.forEach.call(opts.children, function(o,k){
+        o.disabled = true;
+        if (k === correctIdx) o.classList.add('correct');
+        else if (k === s.picked) o.classList.add('wrong');
+      });
+      fb.textContent = s.correct ? '答對了！' : '再想想，正確答案在解析裡。';
+      fb.className = 'feedback ' + (s.correct ? 'ok' : 'no');
+      explain.innerHTML = '';
+      var ansLine = el('div');
+      ansLine.appendChild(document.createTextNode('答案：'));
+      ansLine.appendChild(el('span','ans', LETTERS[correctIdx] + '．' + item.opts[correctIdx]));
+      explain.appendChild(ansLine);
+      explain.appendChild(el('p', null, '解析：' + decodePayload(item.why)));
+      explain.classList.add('show');
+      checkBtn.disabled = true;
+      updateScore();
+    });
+
+    card._opts = opts; card._explain = explain; card._checkBtn = checkBtn; card._fb = fb;
+    choiceList.appendChild(card);
+    choiceCards.push(card);
+  });
+
+  /* 填空題 */
+  var fillList = document.getElementById(key + '-fill-list');
+  data.fill.forEach(function(item, i){
+    var card = el('article','q-card');
+    var head = el('div','q-head');
+    head.appendChild(el('span','q-num', String(i+1)));
+    var qt = el('p','q-text');
+    qt.appendChild(el('span','poem-quote', item.q));
+    head.appendChild(qt);
+    card.appendChild(head);
+
+    var row = el('div','fill-row');
+    var input = el('input','fill-input');
+    input.type = 'text';
+    input.placeholder = '填入缺的詞語';
+    input.setAttribute('aria-label','第 ' + (i+1) + ' 題填空答案');
+    input.autocomplete = 'off';
+    var checkBtn = el('button','check-btn','對答案');
+    checkBtn.type = 'button';
+    checkBtn.disabled = true;
+    var fb = el('span','feedback');
+    fb.setAttribute('aria-live','polite');
+    row.appendChild(input);
+    row.appendChild(checkBtn);
+    row.appendChild(fb);
+    card.appendChild(row);
+
+    var explain = el('div','explain');
+    card.appendChild(explain);
+
+    function check(){
+      if (state.fill[i] && state.fill[i].checked) return;
+      var val = input.value.trim();
+      if (!val){ input.focus(); return; }
+      var correctAnswer = decodePayload(item.ans);
+      var correct = (val === correctAnswer);
+      state.fill[i] = { checked:true, correct:correct };
+      input.disabled = true;
+      input.classList.add(correct ? 'ok' : 'no');
+      fb.textContent = correct ? '答對了！' : '不對喔，看看解析。';
+      fb.className = 'feedback ' + (correct ? 'ok' : 'no');
+      explain.innerHTML = '';
+      var ansLine = el('div');
+      ansLine.appendChild(document.createTextNode('答案：'));
+      ansLine.appendChild(el('span','ans', correctAnswer));
+      explain.appendChild(ansLine);
+      explain.appendChild(el('p', null, '解析：' + decodePayload(item.why)));
+      explain.classList.add('show');
+      checkBtn.disabled = true;
+      updateScore();
+    }
+    checkBtn.addEventListener('click', check);
+    input.addEventListener('input', function(){
+      if (!(state.fill[i] && state.fill[i].checked)) checkBtn.disabled = !input.value.trim();
+    });
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+
+    card._input = input; card._explain = explain; card._checkBtn = checkBtn; card._fb = fb;
+    fillList.appendChild(card);
+    fillCards.push(card);
+  });
+
+  /* 開放題（閱讀理解／先想一想／討論） */
+  data.openGroups.forEach(function(group){
+    var list = document.getElementById(group.listId);
+    group.items.forEach(function(item, i){
+      var card = el('article','q-card');
+      var head = el('div','q-head');
+      head.appendChild(el('span','q-num', String(i+1)));
+      head.appendChild(el('p','q-text', item.q));
+      card.appendChild(head);
+
+      var area = el('div','read-area');
+      var ta = el('textarea');
+      ta.placeholder = '寫下你的想法……';
+      ta.setAttribute('aria-label','第 ' + (i+1) + ' 題作答');
+      area.appendChild(ta);
+      var actions = el('div','q-actions');
+      var btn = el('button','check-btn', group.btn);
+      btn.type = 'button';
+      actions.appendChild(btn);
+      area.appendChild(actions);
+      card.appendChild(area);
+
+      var explain = el('div','explain');
+      card.appendChild(explain);
+
+      btn.addEventListener('click', function(){
+        if (!explain.classList.contains('show') && !ta.value.trim()){
+          ta.focus();
+          ta.placeholder = '先寫下你的想法，才能對照喔……';
+          return;
+        }
+        var show = !explain.classList.contains('show');
+        if (show && !explain.firstChild){
+          var ansLine = el('div');
+          ansLine.appendChild(el('span','ans', group.refLabel));
+          explain.appendChild(ansLine);
+          explain.appendChild(el('p', null, decodePayload(item.ref)));
+        }
+        explain.classList.toggle('show', show);
+        btn.textContent = show ? '收起' + group.refLabel : group.btn;
+      });
+
+      card._explain = explain; card._btn = btn; card._ta = ta; card._btnLabel = group.btn;
+      list.appendChild(card);
+      openCards.push(card);
+    });
+  });
+
+  built[key] = { choiceCards:choiceCards, fillCards:fillCards, openCards:openCards, state:state };
+}
+
+/* ---------- 小寫作（第十一課） ---------- */
+var writingPick = 0;
+var WRITING_HINTS = [
+  '先選一個題目，提示會依題目出現。',
+  '題目一：用小黑熊的口吻寫，記得寫到被巨木壓傷、祖孫移開樹枝背牠回獵寮、整夜守護，還有唱熊歌讓媽媽找到牠。100–150 字，結尾說聲謝謝。',
+  '題目二：從爺爺身上挑三件山林智慧，例如聽卡斯卡斯鳥的聲音判斷好運、觀察動物足跡、遵守忌殺黑熊的禁忌、敬畏山林守護生命；每一件都說明你會怎麼用在生活中。'
+];
+function setWritingPick(n){
+  writingPick = n;
+  document.getElementById('writing-pick-1').setAttribute('aria-pressed', n===1 ? 'true' : 'false');
+  document.getElementById('writing-pick-2').setAttribute('aria-pressed', n===2 ? 'true' : 'false');
+  document.getElementById('writing-hint-text').textContent = WRITING_HINTS[n];
+  document.getElementById('writing-text').placeholder =
+    n===1 ? '親愛的爺爺和小哥哥：謝謝你們……' :
+    n===2 ? '我從爺爺身上學到的第一件山林智慧是……' : '先選一個題目，再開始寫……';
+}
+document.getElementById('writing-pick-1').addEventListener('click', function(){ setWritingPick(1); });
+document.getElementById('writing-pick-2').addEventListener('click', function(){ setWritingPick(2); });
+document.getElementById('writing-text').addEventListener('input', function(){
+  var n = this.value.replace(/\s/g,'').length;
+  document.getElementById('writing-count').textContent = '目前 ' + n + ' 字';
+});
+document.getElementById('writing-hint-btn').addEventListener('click', function(){
+  if (!writingPick){ document.getElementById('writing-pick-1').focus(); return; }
+  var hint = document.getElementById('writing-hint');
+  var show = !hint.classList.contains('show');
+  hint.classList.toggle('show', show);
+  this.textContent = show ? '收起寫作提示' : '看寫作提示';
+});
+
+/* ---------- 課程切換 ---------- */
+function setLesson(key){
+  current = key;
+  var data = LESSONS[key];
+  document.getElementById('lesson-l10').setAttribute('aria-pressed', key==='l10' ? 'true' : 'false');
+  document.getElementById('lesson-l11').setAttribute('aria-pressed', key==='l11' ? 'true' : 'false');
+  document.getElementById('panel-l10').hidden = key !== 'l10';
+  document.getElementById('panel-l11').hidden = key !== 'l11';
+
+  document.getElementById('hero-tag').textContent = data.tag;
+  var title = document.getElementById('hero-title');
+  title.textContent = data.title;
+  title.className = data.long ? 'long' : '';
+  document.getElementById('hero-sub').textContent = data.sub;
+  var chips = document.getElementById('hero-chips');
+  chips.innerHTML = '';
+  data.chips.forEach(function(pair){
+    var span = el('span');
+    span.appendChild(document.createTextNode(pair[0] + ' '));
+    span.appendChild(el('b', null, pair[1]));
+    chips.appendChild(span);
+  });
+  document.title = '出題空間學生版｜' + data.tag.replace('國語 · ','') + ' ' + data.title;
+  document.getElementById('footer').textContent = data.footer;
+
+  var nav = document.getElementById('nav');
+  nav.innerHTML = '';
+  data.nav.forEach(function(pair){
+    var a = el('a', null, pair[1]);
+    a.href = pair[0];
+    nav.appendChild(a);
+  });
+  updateScore();
+}
+document.getElementById('lesson-l10').addEventListener('click', function(){ setLesson('l10'); });
+document.getElementById('lesson-l11').addEventListener('click', function(){ setLesson('l11'); });
+
+/* ---------- 成績（目前課程） ---------- */
+function updateScore(){
+  var data = LESSONS[current];
+  var state = built[current].state;
+  var total = data.choice.length + data.fill.length;
+  var answered = 0, correct = 0;
+  [state.choice, state.fill].forEach(function(group){
+    Object.keys(group).forEach(function(k){
+      if (group[k].checked){ answered++; if (group[k].correct) correct++; }
+    });
+  });
+  document.getElementById('score').innerHTML =
+    '已作答 <b>' + answered + '</b> / ' + total + ' 題 · 答對 <b>' + correct + '</b> 題';
+  var title = document.getElementById('finish-title');
+  var text = document.getElementById('finish-text');
+  if (answered === total){
+    title.textContent = '全部完成！答對 ' + correct + ' / ' + total + ' 題';
+    text.textContent = correct === total ? data.doneAll : data.doneSome;
+  } else if (answered > 0){
+    title.textContent = '已完成 ' + answered + ' / ' + total + ' 題';
+    text.textContent = '目前答對 ' + correct + ' 題，繼續加油。';
+  } else {
+    title.textContent = '作答進度';
+    text.textContent = '完成選擇題與填空題後，這裡會告訴你總成績。';
+  }
+}
+
+/* ---------- 重做（目前課程） ---------- */
+function resetAll(){
+  var b = built[current];
+  b.state = { choice:{}, fill:{} };
+  b.choiceCards.forEach(function(card){
+    Array.prototype.forEach.call(card._opts.children, function(o){
+      o.disabled = false;
+      o.classList.remove('correct','wrong');
+      o.setAttribute('aria-pressed','false');
+    });
+    card._fb.textContent = '';
+    card._explain.classList.remove('show');
+    card._explain.innerHTML = '';
+    card._checkBtn.disabled = true;
+  });
+  b.fillCards.forEach(function(card){
+    card._input.value = '';
+    card._input.disabled = false;
+    card._input.classList.remove('ok','no');
+    card._fb.textContent = '';
+    card._explain.classList.remove('show');
+    card._explain.innerHTML = '';
+    card._checkBtn.disabled = true;
+  });
+  b.openCards.forEach(function(card){
+    card._ta.value = '';
+    card._explain.classList.remove('show');
+    card._explain.innerHTML = '';
+    card._btn.textContent = card._btnLabel;
+  });
+  if (current === 'l11'){
+    document.getElementById('writing-text').value = '';
+    document.getElementById('writing-count').textContent = '目前 0 字';
+    setWritingPick(0);
+    document.getElementById('writing-hint').classList.remove('show');
+    document.getElementById('writing-hint-btn').textContent = '看寫作提示';
+  }
+  updateScore();
+}
+document.getElementById('reset').addEventListener('click', resetAll);
+document.getElementById('reset2').addEventListener('click', function(){
+  resetAll();
+  document.getElementById(current + '-choice').scrollIntoView({ behavior:'smooth' });
+});
+
+/* ---------- 初始化 ---------- */
+buildLesson('l10');
+buildLesson('l11');
+setLesson('l11');
+</script>
+</body>
+</html>
